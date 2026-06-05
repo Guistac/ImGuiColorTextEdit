@@ -488,10 +488,8 @@ void TextEditor::renderCursors() {
 		if (!readOnly) {
 			auto context = ImGui::GetCurrentContext();
 			context->PlatformImeData.WantVisible = true;
-			context->PlatformImeData.WantTextInput = true;
 			context->PlatformImeData.InputPos = ImVec2(cursorScreenPos.x - 1.0f, cursorScreenPos.y - context->FontSize);
 			context->PlatformImeData.InputLineHeight = context->FontSize;
-			context->PlatformImeData.ViewportId = ImGui::GetCurrentWindow()->Viewport->ID;
 		}
 	}
 }
@@ -4194,7 +4192,7 @@ void TextEditor::renderFindReplace(ImVec2 pos, float width) {
 		ImGui::SetNextWindowSize(ImVec2(windowWidth, windowHeight));
 		ImGui::SetNextWindowBgAlpha(0.75f);
 
-		ImGui::BeginChild("find-replace", ImVec2(windowWidth, windowHeight), ImGuiChildFlags_Borders);
+		ImGui::BeginChild("find-replace", ImVec2(windowWidth, windowHeight), ImGuiChildFlags_Border);
 		ImGui::SetNextItemWidth(fieldWidth);
 
 		if (focusOnFind) {
@@ -4652,7 +4650,7 @@ static bool renderSuggestion(const std::string_view& suggestion, const std::stri
 			auto next = TextEditor::CodePoint::read(j, searchTermEnd, &searchCodePoint);
 
 			if (TextEditor::CodePoint::toLower(searchCodePoint) == TextEditor::CodePoint::toLower(codepoint)) {
-				color = ImGui::GetColorU32(ImGuiCol_TextLink);
+				color = ImGui::GetColorU32(ImGuiCol_Text);
 				j = next;
 			}
 		}
